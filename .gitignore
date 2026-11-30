@@ -1,0 +1,15 @@
+# ===== 敏感文件（绝不能上传，含 API Key / Token）=====
+API KEY.docx
+*.docx
+
+# ===== 提交物（报告等，不纳入仓库）=====
+*.pdf
+
+# ===== 本地工作目录 / 调试截图 =====
+.deepworks/
+uploads/
+
+# ===== 系统文件 =====
+Thumbs.db
+Desktop.ini
+.DS_Store

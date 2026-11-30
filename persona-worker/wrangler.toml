@@ -1,0 +1,31 @@
+name = "persona-worker"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+# ===== 变量（这里填"非敏感"信息） =====
+# DEEPSEEK_MODEL 不算敏感，可以直接写在 toml 里。
+# DeepSeek 默认聊天模型：deepseek-chat
+[vars]
+DEEPSEEK_MODEL = "deepseek-chat"
+DEEPSEEK_BASE_URL = "https://api.deepseek.com"
+# 单次回复最长 token，避免被刷
+MAX_TOKENS = "600"
+# 限流：每 IP 每分钟最多请求次数（需要 KV 才能生效，没配 KV 时自动跳过）
+RATE_PER_MIN = "20"
+# 可选：自定义 system prompt 文件名（默认就是 src/system-prompt.js）
+SYSTEM_PROMPT_PATH = "src/system-prompt.js"
+
+# ===== 敏感变量（Key 用 wrangler secret 单独设置，不要写在这里） =====
+# DEEPSEEK_API_KEY  →  在终端执行：npm run secret:put
+#
+# CORS：默认允许任意来源（便于在 file:// 或本地调试时直接调）
+# 上线前建议把 ALLOWED_ORIGIN 改成你的主页域名，例如 "https://yourname.github.io"
+ALLOWED_ORIGIN = "*"
+
+# ===== 限流用的 KV（可选，但推荐） =====
+# 创建命令：wrangler kv:namespace create RATE_KV
+# 创建后把返回的 id 填到下面的 id 字段，并把 preview_id 也填上
+# [[kv_namespaces]]
+# binding = "RATE_KV"
+# id = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+# preview_id = "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
